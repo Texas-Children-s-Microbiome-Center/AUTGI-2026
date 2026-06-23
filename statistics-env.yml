@@ -1,0 +1,43 @@
+# ================== Mamba Environment Commands ==================
+# Author: Per Aspera Adastra
+#
+# Create the environment:
+#   mamba env create -f statistics-env.yml -y
+#
+# Update the environment if you modify this file:
+#   mamba env update --file statistics-env.yml --prune -y
+#
+# Delete the environment completely:
+#   conda remove --name statistics-env --all
+# ===============================================================
+
+name: statistics-env
+
+channels:
+  - conda-forge
+  - bioconda
+  # 'defaults' intentionally omitted — mixing it with conda-forge causes
+  # solver conflicts and ToS prompts. Add back only if you need it.
+
+# Strict priority makes the solver faster and far more predictable.
+channel_priority: strict
+
+dependencies:
+  - python=3.12* # pin minor, allow patch updates
+  - pip
+
+  # core data stack
+  - pandas
+  - numpy
+  - scipy             # Kruskal-Wallis / chi-square p-values
+  - openpyxl          # read .xlsx (AUTGI-2026.xlsx)
+
+  # notebook runtime
+  - jupyterlab
+  - ipykernel
+
+  # pip-only packages
+  - pip:
+      - tableone==0.9.6
+      - ipykernel
+
